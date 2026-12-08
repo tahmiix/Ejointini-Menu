@@ -13,17 +13,17 @@ import { getFirestore, collection, getDocs, query, where } from "https://www.gst
 import { EJOINTINI_MENU, MENU_CATEGORIES } from "./menu-data.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBWioB76s2zCJJlXQwydTsrohVH417jiwc",
-  authDomain: "gav-website.firebaseapp.com",
-  projectId: "gav-website",
-  storageBucket: "gav-website.firebasestorage.app",
-  messagingSenderId: "1064781335284",
-  appId: "1:1064781335284:web:a28557f0a4cdb6dde0eca1",
-  measurementId: "G-N330G8YGNK",
+  apiKey: "AIzaSyAg9Oo8BT2H8hJJgbTn0PjirZly4DGqvRw",
+  authDomain: "ejontini-db.firebaseapp.com",
+  projectId: "ejontini-db",
+  storageBucket: "ejontini-db.firebasestorage.app",
+  messagingSenderId: "769777788524",
+  appId: "1:769777788524:web:c873af521351a904b81a49",
+  measurementId: "G-Z8KLFYBP0N"
 };
 
 const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
+const analytics = getAnalytics(app);
 
 /* Load products from Firestore; specialOnly=true returns only specials.
    Falls back to the bundled Ejointini menu when Firestore yields nothing
