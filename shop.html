@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Ejointini Food Spot</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="shop">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/ejointini-logo.png" alt="Ejointini Food Spot logo" />
+        <span class="name">Ejointini Food Spot<small>40 Kadebe Street · White City, Jabavu</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="shop.html" data-nav="shop">Catalogue</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div style="display:flex; gap:0.7rem; align-items:center;">
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Specials -->
+  <section class="section-dark" id="specials">
+    <div class="container">
+      <h2 class="section-title">This Week's Specials</h2>
+      <p class="section-sub">Deals worth doing the most for — grab them before they're gone</p>
+      <div class="product-grid" id="specials-grid">
+        <p id="specials-loading" style="grid-column:1/-1; text-align:center; color:#6b7099; padding:2rem 0;">Loading specials…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section>
+    <div class="container">
+      <h1 class="section-title">The Menu</h1>
+      <p class="section-sub">Everything we do — straight from the grill</p>
+
+      <div class="shop-tools">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="kota">🍟 Kotas</button>
+        <button class="filter-btn" data-filter="dagwood">🥪 Dagwoods</button>
+        <button class="filter-btn" data-filter="box">🍱 Box Meals</button>
+        <button class="filter-btn" data-filter="chicken">🍗 Chicken</button>
+        <button class="filter-btn" data-filter="platter">🔥 Platters</button>
+        <button class="filter-btn" data-filter="drinks">🥤 Drinks</button>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        <p id="products-loading" style="grid-column:1/-1; text-align:center; color:#6b7099; padding:2rem 0;">Loading products…</p>
+      </div>
+          </div>
+        </article>
+
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Ejointini Food Spot</h4>
+          <p style="font-size:0.92rem;">40 Kadebe Street, White City, Jabavu, Soweto</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="shop.html">Full Menu</a></li>
+            <li><a href="shop.html">Kotas</a></li>
+            <li><a href="shop.html">Dagwoods</a></li>
+            <li><a href="shop.html">Platters</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li>40 Kadebe Street, White City</li><li>Jabavu, Soweto 1809</li>
+            <li>Mon–Sat: 10am – 10pm</li>
+            <li>Sun: 12pm – 8pm</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>078 763 8852</li>
+            <li><a href="https://www.mrd.com/delivery/restaurant/ejointini-food-spot-jabavu-white-city/33181">Order on Mr D</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">
+        <span class="age-warning">Doing the Most since 2019.</span><br>© 2026 Ejointini Food Spot. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast (shared) -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+  <script type="module">
+    import { loadProducts, productCard, emptyMessage, applyActiveFilter } from "./js/products.js";
+
+    /* Specials grid (top of page) */
+    const specialsGrid = document.getElementById("specials-grid");
+    const specials = await loadProducts(true);
+    specialsGrid.innerHTML = "";
+    if (specials.length) {
+      specials.forEach((p) => specialsGrid.appendChild(productCard(p)));
+    } else {
+      specialsGrid.appendChild(emptyMessage("No specials right now — check back soon."));
+    }
+
+    /* Catalogue grid */
+    const grid = document.getElementById("product-grid");
+    const products = await loadProducts();
+    grid.innerHTML = "";
+    if (products.length) {
+      products.forEach((p) => grid.appendChild(productCard(p)));
+    } else {
+      grid.appendChild(emptyMessage("No products in the catalogue yet — check back soon."));
+    }
+    applyActiveFilter();
+  </script>
+  <script>
+    /* Apply ?cat= filter from home page category cards */
+    window.addEventListener("DOMContentLoaded", () => {
+      const cat = new URLSearchParams(window.location.search).get("cat");
+      if (!cat) return;
+      const btn = document.querySelector('.filter-btn[data-filter="' + cat + '"]');
+      if (btn) btn.click();
+    });
+  </script>
+</body>
+</html>

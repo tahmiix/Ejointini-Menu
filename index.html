@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejointini Food Spot — White City, Jabavu</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+
+  <!-- Age gate -->
+  <div class="age-gate" id="age-gate">
+    <div class="age-box">
+      <div class="age-icon">🥃</div>
+      <h2>Are you ready to eat?</h2>
+      <p>Welcome to Ejointini Food Spot — doing the most since 2019.</p>
+      <button class="btn btn-primary" id="age-yes">Yes, let's eat</button>
+      <button class="btn btn-outline" id="age-no">No, take me back</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/ejointini-logo.png" alt="Ejointini Food Spot logo" />
+        <span class="name">Ejointini Food Spot<small>40 Kadebe Street · White City, Jabavu</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="shop.html" data-nav="shop">Catalogue</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div style="display:flex; gap:0.7rem; align-items:center;">
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Kota Done <span>Right</span></h1>
+      <p>Kotas, wings, grill and more — made fresh at 40 Kadebe Street, White City, Jabavu. Also on Mr D.</p>
+      <a href="shop.html" class="btn btn-primary">See the Menu</a>
+      <a href="about.html" class="btn btn-outline">Our Story</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Why Shop With Us</h2>
+      <p class="section-sub">Three good reasons, and one bonus</p>
+      <div class="features">
+        <div class="feature">
+          <div class="icon">🚚</div>
+          <h3>Mr D Delivery</h3>
+          <p>Order online on Mr D and we'll bring it to your door.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🔥</div>
+          <h3>Made Fresh</h3>
+          <p>Every kota and grill plate is prepared fresh when you order.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">💸</div>
+          <h3>Beating Any Price</h3>
+          <p>We do the most to beat any price around. Good food, fair prices.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">📍</div>
+          <h3>In the Heart of White City</h3>
+          <p>Find us at 40 Kadebe Street, Jabavu — come through.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specials -->
+  <section id="specials">
+    <div class="container">
+      <h2 class="section-title">This Week's Specials</h2>
+      <p class="section-sub">In-store only deals — come grab them before they're gone</p>
+      <div class="product-grid" id="specials-grid">
+        <p id="specials-loading" style="grid-column:1/-1; text-align:center; color:#6b7099; padding:2rem 0;">Loading specials…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section-dark">
+    <div class="container">
+      <h2 class="section-title">Browse the Aisles</h2>
+      <p class="section-sub">Click a category to jump straight to the good stuff</p>
+      <div class="cat-grid">
+        <div class="cat-card" data-goto="kota">
+          <div class="icon">🍟</div><h3>Kotas</h3><p>Loaded Soweto style</p>
+        </div>
+        <div class="cat-card" data-goto="dagwood">
+          <div class="icon">🥪</div><h3>Dagwoods</h3><p>Stacked &amp; grilled</p>
+        </div>
+        <div class="cat-card" data-goto="box">
+          <div class="icon">🍱</div><h3>Box Meals</h3><p>The full works</p>
+        </div>
+        <div class="cat-card" data-goto="chicken">
+          <div class="icon">🍗</div><h3>Chicken</h3><p>Grilled, never rushed</p>
+        </div>
+        <div class="cat-card" data-goto="platter">
+          <div class="icon">🔥</div><h3>Platters</h3><p>For the crew</p>
+        </div>
+        <div class="cat-card" data-goto="drinks">
+          <div class="icon">🥤</div><h3>Drinks</h3><p>Ice cold &amp; chilled</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section>
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title">Join the Ejointini Family</h2>
+      <p class="section-sub">Specials, new menu items and members-only deals</p>
+      <form style="display:flex; gap:0.6rem; max-width:460px; margin:0 auto; flex-wrap:wrap; justify-content:center;">
+        <input type="email" id="news-email" placeholder="you@example.com"
+               style="flex:1; min-width:220px; padding:0.7rem 1rem; border:1.5px solid #d8c9b4; border-radius:999px; font-family:inherit; font-size:1rem;" />
+        <button class="btn btn-primary" id="news-btn" type="submit">Sign Up</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Ejointini Food Spot</h4>
+          <p style="font-size:0.92rem;">40 Kadebe Street, White City, Jabavu, Soweto</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="shop.html">Full Menu</a></li>
+            <li><a href="shop.html">Kotas</a></li>
+            <li><a href="shop.html">Dagwoods</a></li>
+            <li><a href="shop.html">Platters</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li>40 Kadebe Street, White City</li><li>Jabavu, Soweto 1809</li>
+            <li>Mon–Sat: 10am – 10pm</li>
+            <li>Sun: 12pm – 8pm</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>078 763 8852</li>
+            <li><a href="https://www.mrd.com/delivery/restaurant/ejointini-food-spot-jabavu-white-city/33181">Order on Mr D</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">
+        <span class="age-warning">Doing the Most since 2019.</span><br>© 2026 Ejointini Food Spot. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast (shared) -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+  <script type="module">
+    import { loadProducts, productCard, emptyMessage } from "./js/products.js";
+
+    const grid = document.getElementById("specials-grid");
+    const specials = await loadProducts(true);
+    grid.innerHTML = "";
+    if (specials.length) {
+      specials.forEach((p) => grid.appendChild(productCard(p)));
+    } else {
+      grid.appendChild(emptyMessage("No specials right now — check back soon."));
+    }
+  </script>
+  <script>
+    /* Category cards jump to shop with that filter */
+    document.querySelectorAll(".cat-card[data-goto]").forEach((card) => {
+      card.addEventListener("click", () => {
+        window.location.href = "shop.html?cat=" + card.dataset.goto;
+      });
+    });
+  </script>
+</body>
+</html>
