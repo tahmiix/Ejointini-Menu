@@ -23,7 +23,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+//const analytics = getAnalytics(app);
 
 /* Load products from Firestore; specialOnly=true returns only specials.
    Falls back to the bundled Ejointini menu when Firestore yields nothing
